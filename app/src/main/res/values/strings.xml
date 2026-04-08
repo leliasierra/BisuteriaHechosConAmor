@@ -27,4 +27,8 @@
 
     <!-- Saludo después de login -->
     <string name="saludo_login">Bienvenida, Marcela. Login correcto.</string>
+    <string name="navigation_drawer_open">Abrir menú lateral</string>
+    <string name="navigation_drawer_close">Cerrar menú lateral</string>
+    <string name="nav_header_title">Bisutería Hechos con Amor</string>
+    <string name="nav_header_subtitle">Bienvenida</string>
 </resources>

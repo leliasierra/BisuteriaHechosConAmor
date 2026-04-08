@@ -2,52 +2,95 @@ package com.evidencia.bisuteriahechosconamor;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.view.Gravity;
-import android.widget.Button;
-import android.widget.LinearLayout;
+import android.view.MenuItem;
+import android.view.View;
 import android.widget.TextView;
 
+import androidx.annotation.NonNull;
+import androidx.appcompat.app.ActionBarDrawerToggle;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.Toolbar;
+import androidx.core.view.GravityCompat;
+import androidx.drawerlayout.widget.DrawerLayout;
+import androidx.fragment.app.Fragment;
 
 import com.evidencia.bisuteriahechosconamor.data.local.PrefsManager;
+import com.google.android.material.navigation.NavigationView;
 
-public class MainActivity extends AppCompatActivity {
+public class MainActivity extends AppCompatActivity implements NavigationView.OnNavigationItemSelectedListener {
+
+    private DrawerLayout drawerLayout;
+    private PrefsManager prefsManager;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
 
-        PrefsManager prefsManager = new PrefsManager(this);
+        prefsManager = new PrefsManager(this);
 
-        LinearLayout layout = new LinearLayout(this);
-        layout.setOrientation(LinearLayout.VERTICAL);
-        layout.setGravity(Gravity.CENTER);
-        layout.setPadding(64, 64, 64, 64);
+        Toolbar toolbar = findViewById(R.id.toolbar);
+        setSupportActionBar(toolbar);
 
-        TextView tvWelcome = new TextView(this);
-        tvWelcome.setText("¡Bienvenida de nuevo!");
-        tvWelcome.setTextSize(24);
-        tvWelcome.setGravity(Gravity.CENTER);
-        tvWelcome.setPadding(0, 0, 0, 32);
-        layout.addView(tvWelcome);
+        drawerLayout = findViewById(R.id.drawer_layout);
+        NavigationView navigationView = findViewById(R.id.nav_view);
+        navigationView.setNavigationItemSelectedListener(this);
 
-        TextView tvUser = new TextView(this);
-        tvUser.setText("Usuario: " + prefsManager.getUsername());
-        tvUser.setTextSize(18);
-        tvUser.setPadding(0, 0, 0, 64);
-        layout.addView(tvUser);
+        ActionBarDrawerToggle toggle = new ActionBarDrawerToggle(
+                this, drawerLayout, toolbar, R.string.navigation_drawer_open, R.string.navigation_drawer_close);
+        drawerLayout.addDrawerListener(toggle);
+        toggle.syncState();
 
-        Button btnLogout = new Button(this);
-        btnLogout.setText("Cerrar Sesión");
-        btnLogout.setBackgroundTintList(android.content.res.ColorStateList.valueOf(0xFF9C27B0));
-        btnLogout.setTextColor(android.graphics.Color.WHITE);
-        btnLogout.setOnClickListener(v -> {
+        // Actualizar datos en el Header del Drawer
+        View headerView = navigationView.getHeaderView(0);
+        TextView tvUserSubtitle = headerView.findViewById(R.id.nav_header_subtitle);
+        tvUserSubtitle.setText("Bienvenida, " + prefsManager.getUsername());
+
+        if (savedInstanceState == null) {
+            getSupportFragmentManager().beginTransaction()
+                    .replace(R.id.nav_host_fragment_content_main, new HomeFragment())
+                    .commit();
+            navigationView.setCheckedItem(R.id.nav_home);
+        }
+    }
+
+    @Override
+    public boolean onNavigationItemSelected(@NonNull MenuItem item) {
+        int id = item.getItemId();
+
+        if (id == R.id.nav_home) {
+            replaceFragment(new HomeFragment(), "Inicio");
+        } else if (id == R.id.nav_products) {
+            // Placeholder para modulo productos
+            replaceFragment(new ProductsFragment(), "Productos");
+        } else if (id == R.id.nav_sales) {
+            // Placeholder para modulo ventas
+            replaceFragment(new SalesFragment(), "Ventas");
+        } else if (id == R.id.nav_logout) {
             prefsManager.logout();
-            Intent intent = new Intent(MainActivity.this, LoginActivity.class);
-            startActivity(intent);
+            startActivity(new Intent(this, LoginActivity.class));
             finish();
-        });
-        layout.addView(btnLogout);
+        }
 
-        setContentView(layout);
+        drawerLayout.closeDrawer(GravityCompat.START);
+        return true;
+    }
+
+    private void replaceFragment(Fragment fragment, String title) {
+        getSupportFragmentManager().beginTransaction()
+                .replace(R.id.nav_host_fragment_content_main, fragment)
+                .commit();
+        if (getSupportActionBar() != null) {
+            getSupportActionBar().setTitle(title);
+        }
+    }
+
+    @Override
+    public void onBackPressed() {
+        if (drawerLayout.isDrawerOpen(GravityCompat.START)) {
+            drawerLayout.closeDrawer(GravityCompat.START);
+        } else {
+            super.onBackPressed();
+        }
     }
 }
