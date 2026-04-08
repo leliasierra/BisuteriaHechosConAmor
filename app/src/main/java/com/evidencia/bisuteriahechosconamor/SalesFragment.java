@@ -41,8 +41,8 @@ public class SalesFragment extends Fragment {
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.fragment_sales, container, false);
 
-        saleRepository = SaleRepository.getInstance();
-        productRepository = ProductRepository.getInstance();
+        saleRepository = SaleRepository.getInstance(getContext());
+        productRepository = ProductRepository.getInstance(getContext());
         rvSales = view.findViewById(R.id.rvSales);
         View btnAdd = view.findViewById(R.id.btnNewSale);
 

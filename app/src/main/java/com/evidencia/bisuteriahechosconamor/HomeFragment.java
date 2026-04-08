@@ -26,9 +26,9 @@ public class HomeFragment extends Fragment {
         TextView tvTotalSales = view.findViewById(R.id.tvTotalSales);
         
         // Obtener datos de los repositorios
-        int totalProducts = ProductRepository.getInstance().getProducts().size();
+        int totalProducts = ProductRepository.getInstance(getContext()).getProducts().size();
         double totalSalesAmount = 0;
-        for (Sale sale : SaleRepository.getInstance().getSales()) {
+        for (Sale sale : SaleRepository.getInstance(getContext()).getSales()) {
             totalSalesAmount += sale.getTotal();
         }
         

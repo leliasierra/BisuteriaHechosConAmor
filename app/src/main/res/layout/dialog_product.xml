@@ -26,18 +26,20 @@
             android:hint="Nombre"
             android:inputType="textCapWords"/>
 
-        <EditText
+        <AutoCompleteTextView
             android:id="@+id/etProductMaterial"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:hint="Material"
+            android:completionThreshold="1"
             android:inputType="textCapWords"/>
 
-        <EditText
+        <AutoCompleteTextView
             android:id="@+id/etProductCategory"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:hint="Categoría"
+            android:completionThreshold="1"
             android:inputType="textCapWords"/>
 
         <EditText

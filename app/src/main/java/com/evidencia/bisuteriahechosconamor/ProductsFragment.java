@@ -5,6 +5,8 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ArrayAdapter;
+import android.widget.AutoCompleteTextView;
 import android.widget.EditText;
 import android.widget.Toast;
 
@@ -32,7 +34,7 @@ public class ProductsFragment extends Fragment {
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.fragment_products, container, false);
 
-        repository = ProductRepository.getInstance();
+        repository = ProductRepository.getInstance(getContext());
         rvProducts = view.findViewById(R.id.rvProducts);
         FloatingActionButton fabAdd = view.findViewById(R.id.fabAddProduct);
 
@@ -77,11 +79,20 @@ public class ProductsFragment extends Fragment {
         View view = LayoutInflater.from(getContext()).inflate(R.layout.dialog_product, null);
         
         EditText etName = view.findViewById(R.id.etProductName);
-        EditText etMaterial = view.findViewById(R.id.etProductMaterial);
-        EditText etCategory = view.findViewById(R.id.etProductCategory);
+        AutoCompleteTextView etMaterial = view.findViewById(R.id.etProductMaterial);
+        AutoCompleteTextView etCategory = view.findViewById(R.id.etProductCategory);
         EditText etPrice = view.findViewById(R.id.etProductPrice);
         EditText etStock = view.findViewById(R.id.etProductStock);
         EditText etMinStock = view.findViewById(R.id.etProductMinStock);
+
+        // Setup AutoCompleteTextViews
+        ArrayAdapter<String> materialAdapter = new ArrayAdapter<>(getContext(),
+                android.R.layout.simple_dropdown_item_1line, repository.getMaterials());
+        etMaterial.setAdapter(materialAdapter);
+
+        ArrayAdapter<String> categoryAdapter = new ArrayAdapter<>(getContext(),
+                android.R.layout.simple_dropdown_item_1line, repository.getCategories());
+        etCategory.setAdapter(categoryAdapter);
 
         if (productToEdit != null) {
             etName.setText(productToEdit.getName());
